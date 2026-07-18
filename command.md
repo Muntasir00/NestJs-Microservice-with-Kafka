@@ -7,3 +7,11 @@ npm add drizzle-orm pg
 npm add drizzle-kit @types/pg -D
 nest g lib database
 npx drizzle-kit push
+npm install bcrypt @nestjs/jwt @nestjs/passport passport passport-jwt
+npm add @types/bcrypt @types/passport-jwt -D
+
+db command,
+npx drizzle-kit generate
+npx drizzle-kit migrate
+
+npm add @nestjs/axios axios

@@ -8,7 +8,7 @@ export const SERVICES = {
   NOTIFICATIONS_SERVICES: 'notifications-services',
 } as const;
 
-export const SERVICE_PORTS = {
+export const SERVICES_PORTS = {
   API_GATEWAY: 3000,
   AUTH_SERVICES: 3001,
   USERS_SERVICES: 3002,

@@ -6,20 +6,21 @@ import * as schema from './schema';
 @Injectable()
 export class DatabaseService implements OnModuleDestroy {
   private pool: Pool;
-  private db: NodePgDatabase<typeof schema>;
+  public db: NodePgDatabase<typeof schema>;
 
   constructor() {
-    const connectionString = process.env.DATABASE_URL!;
-    this.pool = new Pool({
-      connectionString,
-    });
+    const connectionString =
+      process.env.DATABASE_URL ||
+      'postgresql://eventflowapp:eventflow_password@localhost:5432/eventflowapp?schema=public';
+
+    this.pool = new Pool({ connectionString });
     this.db = drizzle(this.pool, { schema });
+
     console.log('Database connected');
   }
 
   async onModuleDestroy() {
     await this.pool.end();
-    console.log('Database disconnected');
   }
 
   get schema() {
