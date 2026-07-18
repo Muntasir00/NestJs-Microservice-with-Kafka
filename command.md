@@ -15,3 +15,9 @@ npx drizzle-kit generate
 npx drizzle-kit migrate
 
 npm add @nestjs/axios axios
+
+nest g mo auth --project api-gateway
+nest g co auth --project api-gateway --no-spec
+nest g s auth --project api-gateway --no-spec
+
+npm install @nestjs/throttler
