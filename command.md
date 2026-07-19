@@ -24,3 +24,4 @@ npm install @nestjs/throttler
 npm add @nestjs/mapped-types
 
 nest g app events-service
+nest g app tickets-service

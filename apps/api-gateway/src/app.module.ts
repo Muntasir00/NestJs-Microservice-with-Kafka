@@ -6,10 +6,10 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { EventsModule } from './events/events.module';
 import { JwtStrategy } from 'apps/auth-service/src/jwt.startegy';
-//import { TicketsModule } from './tickets/ticket.module';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 //import { ThrottlerStorageRedis } from './throttler-storage-redis';
 import { APP_GUARD } from '@nestjs/core';
+import { TicketsModule } from './ticket/ticket.module';
 
 @Module({
   imports: [
@@ -28,7 +28,7 @@ import { APP_GUARD } from '@nestjs/core';
     }),
     AuthModule,
     EventsModule,
-    //TicketsModule,
+    TicketsModule,
   ],
   controllers: [AppController],
   providers: [
