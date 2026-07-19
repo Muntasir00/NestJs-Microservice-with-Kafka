@@ -5,7 +5,7 @@ import { KafkaModule } from '@app/kafka';
 import { DatabaseModule } from '@app/database/database.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
-import { JwtStrategy } from './jwt.stratrgy';
+import { JwtStrategy } from './jwt.startegy';
 
 @Module({
   imports: [

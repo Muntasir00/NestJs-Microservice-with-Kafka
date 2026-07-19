@@ -21,3 +21,6 @@ nest g co auth --project api-gateway --no-spec
 nest g s auth --project api-gateway --no-spec
 
 npm install @nestjs/throttler
+npm add @nestjs/mapped-types
+
+nest g app events-service

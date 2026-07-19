@@ -46,6 +46,24 @@
         "tsConfigPath": "libs/database/tsconfig.lib.json"
       }
     },
+    "events-service": {
+      "type": "application",
+      "root": "apps/events-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/events-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/events-service/tsconfig.app.json"
+      }
+    },
+    "events-serviceclear": {
+      "type": "application",
+      "root": "apps/events-serviceclear",
+      "entryFile": "main",
+      "sourceRoot": "apps/events-serviceclear/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/events-serviceclear/tsconfig.app.json"
+      }
+    },
     "kafka": {
       "type": "library",
       "root": "libs/kafka",

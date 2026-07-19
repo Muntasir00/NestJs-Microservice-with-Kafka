@@ -15,14 +15,14 @@ import * as bcrypt from 'bcrypt';
 @Injectable()
 export class AuthServiceService implements OnModuleInit {
   constructor(
-    @Inject(KAFKA_SERVICE) private readonly kafkClient: ClientKafka,
+    @Inject(KAFKA_SERVICE) private readonly kafkaClient: ClientKafka,
     private readonly dbService: DatabaseService,
     private readonly jwtService: JwtService,
   ) {}
 
   async onModuleInit() {
     // connect to kafka when module initializes
-    await this.kafkClient.connect();
+    await this.kafkaClient.connect();
   }
 
   async register(email: string, password: string, name: string) {
@@ -47,7 +47,7 @@ export class AuthServiceService implements OnModuleInit {
       .returning();
 
     // send user registered event
-    this.kafkClient.emit(KAFKA_TOPICS.USER_REGISTERED, {
+    this.kafkaClient.emit(KAFKA_TOPICS.USER_REGISTERED, {
       userId: user.id,
       email: user.email,
       name: user.name,
@@ -70,7 +70,7 @@ export class AuthServiceService implements OnModuleInit {
 
     const token = this.jwtService.sign({ sub: user.id, email: user.email });
 
-    this.kafkClient.emit(KAFKA_TOPICS.USER_LOGIN, {
+    this.kafkaClient.emit(KAFKA_TOPICS.USER_LOGIN, {
       userId: user.id,
       timestamp: new Date().toISOString(),
     });

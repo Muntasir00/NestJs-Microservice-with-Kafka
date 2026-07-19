@@ -11,7 +11,7 @@ export const KAFKA_TOPICS = {
   //Event eveents
   EVENT_CREATED: 'event.created',
   EVENT_UPDATED: 'event.updated',
-  EVENT_CANCELED: 'event.canceled',
+  EVENT_CANCELLED: 'event.canceled',
 
   //Ticket events
   TICKET_PURCHASED: 'ticket.purchased',
