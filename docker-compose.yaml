@@ -13,7 +13,7 @@ services:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
     ports:
-      - "2181:2181"
+      - '2181:2181'
     volumes:
       - zookeeper-data:/var/lib/zookeeper/data
       - zookeeper-logs:/var/lib/zookeeper/log
@@ -25,8 +25,8 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - "9093:9092"
-      - "29092:29092"
+      - '9093:9092'
+      - '29092:29092'
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -48,7 +48,7 @@ services:
     depends_on:
       - kafka
     ports:
-      - "8080:8080"
+      - '8080:8080'
     environment:
       KAFKA_CLUSTERS_0_NAME: eventflowapp
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
@@ -59,7 +59,7 @@ services:
     image: postgres:16-alpine
     container_name: eventflowapp-postgres
     ports:
-      - "5432:5432"
+      - '5432:5432'
     environment:
       POSTGRES_USER: eventflowapp
       POSTGRES_PASSWORD: eventflow_password
@@ -67,7 +67,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eventflowapp"]
+      test: ['CMD-SHELL', 'pg_isready -U eventflowapp']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -77,7 +77,7 @@ services:
     image: redis:7-alpine
     container_name: eventflowapp-redis
     ports:
-      - "6379:6379"
+      - '6379:6379'
     volumes:
       - redis-data:/data
 
@@ -90,10 +90,8 @@ services:
     image: mailhog/mailhog:latest
     container_name: eventflowapp-mailhog
     ports:
-      - "1025:1025" # SMTP server
-      - "8025:8025" # Web U
-
-
+      - '1025:1025' # SMTP server
+      - '8025:8025' # Web U
 
   api-gateway:
     build:
@@ -103,7 +101,7 @@ services:
         SERVICE: api-gateway
     container_name: eventflowapp-api-gateway
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - NODE_ENV=production
       - PORT=3000
@@ -115,13 +113,12 @@ services:
       - REDIS_PORT=6379
     depends_on:
       auth-service:
-         condition: service_started
+        condition: service_started
       events-service:
-          condition: service_started
+        condition: service_started
       tickets-service:
-          condition: service_started
+        condition: service_started
     restart: unless-stopped
-
 
   auth-service:
     build:
@@ -131,7 +128,7 @@ services:
         SERVICE: auth-service
     container_name: eventflowapp-auth-service
     ports:
-      - "3001:3001"
+      - '3001:3001'
     environment:
       - NODE_ENV=production
       - PORT=3001
@@ -144,7 +141,7 @@ services:
       redis:
         condition: service_started
     restart: unless-stopped
-  
+
   events-service:
     build:
       context: .
@@ -153,7 +150,7 @@ services:
         SERVICE: events-service
     container_name: eventflowapp-events-service
     ports:
-      - "3003:3003"
+      - '3003:3003'
     environment:
       - NODE_ENV=production
       - PORT=3003
@@ -163,7 +160,7 @@ services:
       postgres:
         condition: service_healthy
     restart: unless-stopped
-  
+
   tickets-service:
     build:
       context: .
@@ -172,7 +169,7 @@ services:
         SERVICE: tickets-service
     container_name: eventflowapp-tickets-service
     ports:
-      - "3004:3004"
+      - '3004:3004'
     environment:
       - NODE_ENV=production
       - PORT=3004
@@ -182,16 +179,16 @@ services:
       postgres:
         condition: service_healthy
     restart: unless-stopped
-  
+
   notifications-service:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        SERVICE: notifications-service
+        SERVICE: notification-service
     container_name: eventflowapp-notifications-service
     ports:
-      - "3006:3006"
+      - '3006:3006'
     environment:
       - NODE_ENV=production
       - PORT=3006
@@ -205,7 +202,6 @@ services:
       mailhog:
         condition: service_started
     restart: unless-stopped
-    
 
 volumes:
   zookeeper-data:

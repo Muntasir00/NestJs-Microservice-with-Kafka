@@ -25,3 +25,6 @@ npm add @nestjs/mapped-types
 
 nest g app events-service
 nest g app tickets-service
+
+npm add nodemailer
+nest g app notification-service
