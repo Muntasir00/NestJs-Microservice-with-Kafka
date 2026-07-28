@@ -14,6 +14,7 @@ import {
 import { ThrottlerStorageRedis } from './throttler-storage-redis';
 import { APP_GUARD } from '@nestjs/core';
 import { TicketsModule } from './ticket/ticket.module';
+import { HealthModule } from '@app/common';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { TicketsModule } from './ticket/ticket.module';
     AuthModule,
     EventsModule,
     TicketsModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [

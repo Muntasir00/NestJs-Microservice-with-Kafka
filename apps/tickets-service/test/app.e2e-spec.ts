@@ -1,7 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { TicketsServiceModule } from './../src/tickets-service.module';
+import { DatabaseService } from '@app/database';
+import { KAFKA_SERVICE } from '@app/kafka';
 
 describe('TicketsServiceController (e2e)', () => {
   let app: INestApplication;
@@ -9,16 +11,35 @@ describe('TicketsServiceController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [TicketsServiceModule],
-    }).compile();
+    })
+      .overrideProvider(DatabaseService)
+      .useValue({ db: {} })
+      .overrideProvider(KAFKA_SERVICE)
+      .useValue({ connect: jest.fn(), emit: jest.fn() })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('/health (GET)', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/health')
       .expect(200)
-      .expect('Hello World!');
+      .expect(({ body }) => {
+        expect(body).toEqual(
+          expect.objectContaining({
+            status: 'ok',
+            service: expect.any(String),
+            environment: expect.any(String),
+            uptimeSeconds: expect.any(Number),
+            timestamp: expect.any(String),
+          }),
+        );
+      });
+  });
+
+  afterEach(async () => {
+    await app.close();
   });
 });

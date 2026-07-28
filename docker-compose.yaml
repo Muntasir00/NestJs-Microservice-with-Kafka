@@ -103,11 +103,12 @@ services:
     ports:
       - '3000:3000'
     environment:
+      - SERVICE_NAME=api-gateway
       - NODE_ENV=production
       - PORT=3000
       - AUTH_SERVICE_URL=http://auth-service:3001
-      - EVENTS_SERVICE_URL=http://events-service:3003
-      - TICKETS_SERVICE_URL=http://tickets-service:3004
+      - EVENTS_SERVICE_URL=http://events-service:3003/events
+      - TICKETS_SERVICE_URL=http://tickets-service:3004/tickets
       - JWT_SECRET=your_jwt_secret_key
       - REDIS_HOST=redis
       - REDIS_PORT=6379
@@ -130,6 +131,7 @@ services:
     ports:
       - '3001:3001'
     environment:
+      - SERVICE_NAME=auth-service
       - NODE_ENV=production
       - PORT=3001
       - DATABASE_URL=postgres://eventflowapp:eventflow_password@postgres:5432/eventflowapp
@@ -152,6 +154,7 @@ services:
     ports:
       - '3003:3003'
     environment:
+      - SERVICE_NAME=events-service
       - NODE_ENV=production
       - PORT=3003
       - DATABASE_URL=postgres://eventflowapp:eventflow_password@postgres:5432/eventflowapp
@@ -171,6 +174,7 @@ services:
     ports:
       - '3004:3004'
     environment:
+      - SERVICE_NAME=tickets-service
       - NODE_ENV=production
       - PORT=3004
       - DATABASE_URL=postgres://eventflowapp:eventflow_password@postgres:5432/eventflowapp
@@ -190,6 +194,7 @@ services:
     ports:
       - '3006:3006'
     environment:
+      - SERVICE_NAME=notifications-service
       - NODE_ENV=production
       - PORT=3006
       - DATABASE_URL=postgres://eventflowapp:eventflow_password@postgres:5432/eventflowapp

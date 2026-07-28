@@ -11,7 +11,7 @@ import {
 import { EventsServiceService } from './events-service.service';
 import { CreateEventDto, UpdateEventDto } from '@app/common';
 
-@Controller()
+@Controller('events')
 export class EventsServiceController {
   constructor(private readonly eventsServiceService: EventsServiceService) {}
 

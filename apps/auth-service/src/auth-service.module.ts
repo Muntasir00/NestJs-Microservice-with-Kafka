@@ -6,10 +6,12 @@ import { DatabaseModule } from '@app/database/database.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.startegy';
+import { HealthModule } from '@app/common';
 
 @Module({
   imports: [
     KafkaModule.register('auth-service-group'),
+    HealthModule,
     DatabaseModule,
     PassportModule,
     JwtModule.register({

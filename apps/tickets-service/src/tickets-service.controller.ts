@@ -10,7 +10,7 @@ import {
 import { TicketsServiceService } from './tickets-service.service';
 import { CheckInTicketDto, PurchaseTicketDto } from '@app/common';
 
-@Controller()
+@Controller('tickets')
 export class TicketsServiceController {
   constructor(private readonly ticketsServiceService: TicketsServiceService) {}
 

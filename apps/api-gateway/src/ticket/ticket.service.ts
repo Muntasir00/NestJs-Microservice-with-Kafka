@@ -12,7 +12,7 @@ import { firstValueFrom } from 'rxjs';
 export class TicketService {
   private readonly ticketServiceUrl =
     process.env.TICKETS_SERVICE_URL ||
-    `http://localhost:${SERVICES_PORTS.TICKETS_SERVICES}`;
+    `http://localhost:${SERVICES_PORTS.TICKETS_SERVICES}/tickets`;
 
   constructor(private readonly httpService: HttpService) {}
 
